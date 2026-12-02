@@ -592,8 +592,8 @@ function scan(text, ids){
  return {hits, score};
 }
 function levelFor(score, hits){
- if (!hits) return "low";
- if (score >= 50 || hits >= 3) return "high";
+ if (hits.length === 0) return "low";
+ if (score >= 50 || hits.length >= 3) return "high";
  return "medium";
 }
 
