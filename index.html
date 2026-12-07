@@ -568,35 +568,69 @@ const tr = (k, vars) => {
 
 /* ---------- Warning-sign rules (English + Odia + Hindi) ---------- */
 const RULES = {
- urgency:{w:15,re:/\b(urgent|urgently|immediately|right now|today|within \d+ ?(hours?|minutes?|mins?)|last warning|expires?)\b|ତୁରନ୍ତ|ଆଜି|ଏବେ ହିଁ|तुरंत|अभी|आज ही/i,en:"Urgency or pressure",or:"ଜରୁରୀ କାର୍ଯ୍ୟ କରିବାକୁ ଚାପ"},
- threat:{w:15,re:/\b(blocked|suspended?|deactivated?|account closed|will be closed|arrest(ed)?|legal action|warrant)\b|ବନ୍ଦ ହେବ|ବନ୍ଦ କରାଯିବ|ଗିରଫ|खाता बंद|गिरफ्तार|वारंट/i,en:"Threat or frightening consequence",or:"ଧମକ କିମ୍ବା ଭୟ ସୃଷ୍ଟି"},
- kyc:{w:15,re:/\b(kyc|verify your (account|identity)|update your (details|pan|aadhaar))\b|କେୱାଇସି|केवाईसी/i,en:"KYC or identity request",or:"KYC କିମ୍ବା ପରିଚୟ ତଥ୍ୟ ମାଗିବା"},
- sensitive:{w:25,re:/\b(otp|one[\s-]?time password|pin|password|cvv|card (number|details))\b|ଓଟିପି|ପାସୱାର୍ଡ|ओटीपी|पासवर्ड|पिन/i,en:"Request for sensitive information",or:"ଗୋପନୀୟ ତଥ୍ୟ ମାଗିବା"},
- link:{w:12,re:/https?:\/\/|www\.|\b[a-z0-9-]+\.(com|in|xyz|top|link|invalid|info|co)\b|\bbit\.ly\b|ଲିଙ୍କ୍|लिंक/i,en:"Link or website included",or:"ଲିଙ୍କ୍ କିମ୍ବା ୱେବସାଇଟ୍ ଅଛି"},
- prize:{w:15,re:/\b(won(?!['’])|winner|prize|lottery|reward|cashback)\b|ପୁରସ୍କାର|ଲଟେରୀ|इनाम|लॉटरी/i,en:"Prize or reward claim",or:"ପୁରସ୍କାରର ଲୋଭ"},
+ urgency:{w:15,re:/\b(urgent|urgently|immediately|right now|within \d+ ?(hours?|minutes?|mins?)|last warning|expires?)\b|ତୁରନ୍ତ|ଏବେ ହିଁ|ଶୀଘ୍ର କରନ୍ତୁ|तुरंत|अभी|जल्दी करें/i,en:"Urgency or pressure",or:"ଜରୁରୀ କାର୍ଯ୍ୟ କରିବାକୁ ଚାପ"},
+ threat:{w:15,re:/\b(blocked|suspended?|deactivated?|account closed|will be closed|arrest(ed)?|legal action|warrant)\b|ବନ୍ଦ ହେବ|ବନ୍ଦ କରାଯିବ|ଗିରଫ|ଖାତା ବନ୍ଦ|खाता बंद|गिरफ्तार|वारंट/i,en:"Threat or frightening consequence",or:"ଧମକ କିମ୍ବା ଭୟ ସୃଷ୍ଟି"},
+ kyc:{w:15,re:/\b(kyc|verify your (account|identity)|update your (details|pan|aadhaar))\b|କେୱାଇସି|ଆଧାର ଯାଞ୍ଚ|ପରିଚୟ ଯାଞ୍ଚ|केवाईसी|आधार सत्यापन|पहचान सत्यापन/i,en:"KYC or identity request",or:"KYC କିମ୍ବା ପରିଚୟ ତଥ୍ୟ ମାଗିବା"},
+ sensitive:{w:25,re:/\b(otp|one[\s-]?time password|pin|password|cvv|card (number|details))\b|ଓଟିପି|ପାସୱାର୍ଡ|ପିନ୍|ओटीपी|पासवर्ड|पिन/i,en:"Sensitive information mentioned",or:"ଗୋପନୀୟ ତଥ୍ୟ ଉଲ୍ଲେଖ"},
+ link:{w:12,re:/https?:\/\/|www\.|\b[a-z0-9-]+\.(com|in|xyz|top|link|info|co)\b|\bbit\.ly\b/i,en:"Link or website included",or:"ଲିଙ୍କ୍ କିମ୍ବା ୱେବସାଇଟ୍ ଅଛି"},
+ prize:{w:15,re:/\b(won(?!['’])|winner|prize|lottery|reward|cashback)\b|ପୁରସ୍କାର|ଲଟେରୀ|ନଗଦ ଉପହାର|इनाम|लॉटरी|नकद पुरस्कार/i,en:"Prize or reward claim",or:"ପୁରସ୍କାରର ଲୋଭ"},
  job:{w:12,re:/\b(job offer|work[\s-]?from[\s-]?home|earn (money|rs|₹)|part[\s-]?time job|guaranteed (salary|income))\b|ଚାକିରି|ରୋଜଗାର|नौकरी|कमाई/i,en:"Unverified job or earning offer",or:"ଅଯାଞ୍ଚିତ ଚାକିରି କିମ୍ବା ରୋଜଗାର ପ୍ରସ୍ତାବ"},
- payment:{w:20,re:/\b(pay now|send money|transfer|processing fee|registration fee|joining fee|security deposit|upi)\b|ଟଙ୍କା ପଠାନ୍ତୁ|ପେମେଣ୍ଟ|ଫି ଦିଅନ୍ତୁ|पैसे भेज|शुल्क|भुगतान/i,en:"Money or payment request",or:"ଟଙ୍କା କିମ୍ବା ପେମେଣ୍ଟ ଅନୁରୋଧ"},
- official:{w:12,re:/\b(bank|police|cbi|rbi|government|customs|income tax|courier)\b|ବ୍ୟାଙ୍କ|ପୋଲିସ୍|ସରକାରୀ|बैंक|पुलिस|सरकार/i,en:"Claim of official identity",or:"ସଂସ୍ଥାର ପରିଚୟ ଦେଇ ଦାବି"},
- secret:{w:15,re:/\b(don'?t tell|do not tell|keep (this|it) (a )?secret|don'?t inform)\b|କାହାକୁ କୁହନ୍ତୁ ନାହିଁ|ଗୋପନ ରଖନ୍ତୁ|किसी को मत बता|गुप्त रख/i,en:"Instruction to keep the call secret",or:"କଥାଟି ଗୋପନ ରଖିବାକୁ କହିବା"},
- remote:{w:20,re:/\b(install (this |the )?app|screen[\s-]?shar\w*|remote access|anydesk|teamviewer|quicksupport)\b|ଆପ୍ ଇନଷ୍ଟଲ୍|ସ୍କ୍ରିନ୍ ସେୟାର୍|ऐप इंस्टॉल|स्क्रीन शेयर|रिमोट/i,en:"App installation or remote-access request",or:"ଆପ୍ କିମ୍ବା ସ୍କ୍ରିନ୍ ସେୟାର୍ ଅନୁରୋଧ"}
+ payment:{w:20,re:/\b(pay now|send money|transfer|processing fee|registration fee|joining fee|security deposit|upi)\b|ଟଙ୍କା ପଠାନ୍ତୁ|ପେମେଣ୍ଟ|ଫି ଦିଅନ୍ତୁ|ଟଙ୍କା ଜମା କରନ୍ତୁ|पैसे भेज|शुल्क|भुगतान|रकम जमा करें/i,en:"Money or payment request",or:"ଟଙ୍କା କିମ୍ବା ପେମେଣ୍ଟ ଅନୁରୋଧ"},
+ official:{w:12,re:/\b(i am|this is|calling from|speaking from)\b.{0,35}\b(bank|police|cbi|rbi|government|customs|income tax|courier)\b|\b(bank|police|cbi|rbi|government|customs)\s+(officer|department|team|support)\b|ମୁଁ.{0,20}(ବ୍ୟାଙ୍କ|ପୋଲିସ୍|ସରକାର)|मैं.{0,20}(बैंक|पुलिस|सरकार)/i,en:"Claim of official identity",or:"ସଂସ୍ଥାର ପରିଚୟ ଦେଇ ଦାବି"},
+ secret:{w:15,re:/\b(don'?t tell|do not tell|keep (this|it) (a )?secret|don'?t inform)\b|କାହାକୁ କୁହନ୍ତୁ ନାହିଁ|ଗୋପନ ରଖନ୍ତୁ|किसी को मत बता|किसी को न बताएं|गुप्त रख/i,en:"Instruction to keep information secret",or:"କଥାଟି ଗୋପନ ରଖିବାକୁ କହିବା"},
+ remote:{w:20,re:/\b(install (this |the )?app|screen[\s-]?shar\w*|remote access|anydesk|teamviewer|quicksupport)\b|ଆପ୍ ଇନଷ୍ଟଲ୍|ସ୍କ୍ରିନ୍ ସେୟାର୍|ରିମୋଟ୍ ଆକ୍ସେସ୍|ऐप इंस्टॉल|स्क्रीन शेयर|रिमोट एक्सेस/i,en:"App installation or remote-access request",or:"ଆପ୍ କିମ୍ବା ସ୍କ୍ରିନ୍ ସେୟାର୍ ଅନୁରୋଧ"}
 };
-const MSG_IDS = ["urgency","threat","kyc","sensitive","link","prize","job","payment"];
+
+const MSG_IDS = ["urgency","threat","kyc","sensitive","link","prize","job","payment","official","secret","remote"];
 const TR_IDS = ["sensitive","urgency","threat","payment","official","secret","remote","link"];
-const ASK_RE = /\b(send|share|tell|enter|give|provide)\b[^.\n]{0,30}\b(otp|pin|password|cvv)\b/i;
+
+const ASK_RE = /\b(send|share|tell|enter|give|provide|reveal)\b.{0,40}\b(otp|pin|password|cvv)\b/i;
+
+const SAFE_CONTEXT = /\b(never|do not|don't|dont|must not|should not)\b.{0,60}\b(share|send|tell|give|provide|reveal)\b.{0,30}\b(otp|pin|password|cvv)\b|\b(never|do not|don't|dont)\b.{0,30}\b(otp|pin|password|cvv)\b.{0,30}\b(share|send|tell|give|provide)\b/i;
 
 function scan(text, ids){
- const hits = ids.filter(id => RULES[id].re.test(text));
- let score = hits.reduce((a,id) => a + RULES[id].w, 0);
- if (ASK_RE.test(text)) score += 25;
- score = Math.min(100, score);
- return {hits, score};
-}
-function levelFor(score, hits){
- if (hits.length === 0) return "low";
- if (score >= 50 || hits.length >= 3) return "high";
- return "medium";
+ const safeWarning = SAFE_CONTEXT.test(text);
+ const hits = [];
+ const breakdown = [];
+
+ ids.forEach(id => {
+  let matched = RULES[id].re.test(text);
+
+  if(id === "sensitive" && safeWarning){
+   matched = false;
+  }
+
+  if(matched){
+   hits.push(id);
+   breakdown.push({
+    id,
+    points:RULES[id].w,
+    reason:RULES[id].en
+   });
+  }
+ });
+
+ let score = breakdown.reduce((total,item)=>total+item.points,0);
+
+ if(!safeWarning && ASK_RE.test(text) && hits.includes("sensitive")){
+  score += 25;
+  breakdown.push({
+   id:"credentialRequestBonus",
+   points:25,
+   reason:"Explicit request to disclose credentials"
+  });
+ }
+
+ score = Math.min(100,score);
+
+ return {hits,score,breakdown,safeWarning};
 }
 
+function levelFor(score,hitCount){
+ if(hitCount === 0) return "low";
+ if(score >= 50 || hitCount >= 3) return "high";
+ return "medium";
+}
 /* ---------- State ---------- */
 const state = { msg:null, risk:null, tr:null };
 
